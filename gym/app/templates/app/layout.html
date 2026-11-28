@@ -1,0 +1,53 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            var theme = null;
+            try {
+                var urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.has('theme')) theme = urlParams.get('theme');
+            } catch(e) {}
+            if (!theme) {
+                try { theme = localStorage.getItem('theme'); } catch(e) {}
+            }
+            if (!theme && window.name) {
+                try {
+                    var data = JSON.parse(window.name);
+                    if (data && data.theme) theme = data.theme;
+                } catch(e) {}
+            }
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+        {%block script%}{%endblock%}
+    </script>
+    <link rel="stylesheet" href="static/styles.css">
+    <script src="script.js" defer></script>
+    {%block head %}{% endblock %}
+</head>
+<body>
+    <nav class="app-bar">
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="faqs.html">FAQs</a>
+            <a href="upload.html">Training</a>
+            <a href="inference.html">Inference</a>
+        </div>
+        <div class="switch-wrapper">
+            <span id="switch-label">Dark Mode</span>
+            <label class="switch">
+                <input type="checkbox" id="dark-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </nav>
+    <div class="content">
+        {% block content %}{%endblock%}
+    </div>
+</body>
+</html>
