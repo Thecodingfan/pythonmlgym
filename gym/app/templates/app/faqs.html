@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>FAQs</title>
+    <script>
+        (function() {
+            var theme = null;
+            try {
+                var urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.has('theme')) theme = urlParams.get('theme');
+            } catch(e) {}
+            if (!theme) {
+                try { theme = localStorage.getItem('theme'); } catch(e) {}
+            }
+            if (!theme && window.name) {
+                try {
+                    var data = JSON.parse(window.name);
+                    if (data && data.theme) theme = data.theme;
+                } catch(e) {}
+            }
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+        <link rel="stylesheet" href="styles.css">
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <nav class="app-bar">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="faqs.html" class="active">FAQs</a>
+            <a href="upload.html">Training</a>
+            <a href="inference.html">Inference</a>
+        </div>
+        <div class="switch-wrapper">
+            <span id="switch-label">Dark Mode</span>
+            <label class="switch">
+                <input type="checkbox" id="dark-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </nav>
+    <div class="content">
+        <h1 class="heading">Frequenty Asked Questions (FAQs)</h1>
+        <h4 style="color:red">WARNING: Some of the content of this page might seem difficult for new ML Users, be at ease if you don't understand them and remember that this page is NOT a must-read</h4>
+        <h2 class="sub-heading">What is Machine Learning?</h2>
+        <h3>Machine Learning is a subset of Artifical Intelligence. It is the process in which algorithms learn to find patterns in data by itself and make predictions. It is mainly divided into two types: </h3>
+        <ol>
+            <li><a href="https://en.wikipedia.org/wiki/Supervised_learning">Supervised Learning</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Unsupervised_learning">Unsupervised Learning</a>
+            </li>
+        </ol>
+        <h3>Check out these links if you want to learn more: </h3>
+        <ul>
+            <li><h3><a href="https://www.geeksforgeeks.org/machine-learning/unsupervised-learning/">Unsupervised Learning</a></h3></li>
+            <li><h3><a href="https://www.geeksforgeeks.org/machine-learning/supervised-machine-learning/">Supervised Learning</a></h3></li>
+        </ul>
+        <h2 class="sub-heading">What is regression?</h2>
+        <h3>Regression is a type of supervised learning technique in Machine Learning where the ML Model predicts continuous values which are not limited to a list of specific classes. Most of the time, it is used to predict numerical values, like the price of houses.</h3>
+        <h3>Check out <a href="https://www.geeksforgeeks.org/machine-learning/regression-in-machine-learning/">this link</a> if you want to learn more</h3>
+        <h2 class="sub-heading">What is classification?</h2>
+        <h3>Classification is a type of supervised machine learning task where the ML model predicts some values which are limited to a group of classes of values. For example, predicting if a patient has lung cancer or not.</h3>
+        <h3>Check out <a href="https://www.datacamp.com/blog/classification-machine-learning">this link</a> if you want to learn more</h3>
+        <h2 class="sub-heading">What is XGBoost?</h2>
+        <h3>XGBoost is a type of gradient boosting technique used in ML.</h3>
+        <h3>Check out <a href="https://www.geeksforgeeks.org/machine-learning/xgboost/">this link</a> if you want to learn more</h3>
+        <h2 class="sub-heading">What is Random Forest?</h2>
+        <h3>Random Forest is a type of machine learning technique which uses decision trees to make a powerful ensemble of models to produce better outputs than a decision tree.</h3>
+        <h3>Check out <a href="https://www.geeksforgeeks.org/machine-learning/random-forest-algorithm-in-machine-learning/">this link</a> if you want to learn more</h3>
+        <h2 class="sub-heading">What is Decision Tree?</h2>
+        <h3>Decision Tree is a type of supervised machine learning technique where the model uses a flow chart like method of prediction.</h3>
+        <h3>Check out <a href="https://www.geeksforgeeks.org/machine-learning/decision-tree-introduction-example/">this link</a> if you want to learn more</h3>
+        <h2 class="sub-heading">What is Tensorflow?</h2>
+        <h3>Tensorflow is a machine learning platform used to train neural networks</h3>
+        <h3>Check these links out if you want to learn more about neural networks and tensorflow:</h3>
+        <ul>
+            <li><h3><a href="https://www.geeksforgeeks.org/deep-learning/neural-networks-a-beginners-guide/">Neural Networks</a></h3></li>
+            <li><h3><a href="https://www.tensorflow.org/">Tensorflow</a></h3></li>
+        </ul>
+    </div>
+    </body>
+</html>
