@@ -1,48 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <title>FAQs</title>
-    <script>
-        (function() {
-            var theme = null;
-            try {
-                var urlParams = new URLSearchParams(window.location.search);
-                if (urlParams.has('theme')) theme = urlParams.get('theme');
-            } catch(e) {}
-            if (!theme) {
-                try { theme = localStorage.getItem('theme'); } catch(e) {}
-            }
-            if (!theme && window.name) {
-                try {
-                    var data = JSON.parse(window.name);
-                    if (data && data.theme) theme = data.theme;
-                } catch(e) {}
-            }
-            if (theme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
-        <link rel="stylesheet" href="styles.css">
-        <script src="script.js" defer></script>
-    </head>
-    <body>
-        <nav class="app-bar">
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="faqs.html" class="active">FAQs</a>
-            <a href="upload.html">Training</a>
-            <a href="inference.html">Inference</a>
-        </div>
-        <div class="switch-wrapper">
-            <span id="switch-label">Dark Mode</span>
-            <label class="switch">
-                <input type="checkbox" id="dark-toggle">
-                <span class="slider"></span>
-            </label>
-        </div>
-    </nav>
-    <div class="content">
+{%extends 'app/layout.html'%}
+{%block head%}
+    <title>FAQs</title>
+{%endblock%}
+{%block content%}
         <h1 class="heading">Frequenty Asked Questions (FAQs)</h1>
         <h4 style="color:red">WARNING: Some of the content of this page might seem difficult for new ML Users, be at ease if you don't understand them and remember that this page is NOT a must-read</h4>
         <h2 class="sub-heading">What is Machine Learning?</h2>
@@ -79,6 +39,4 @@
             <li><h3><a href="https://www.geeksforgeeks.org/deep-learning/neural-networks-a-beginners-guide/">Neural Networks</a></h3></li>
             <li><h3><a href="https://www.tensorflow.org/">Tensorflow</a></h3></li>
         </ul>
-    </div>
-    </body>
-</html>
+{%endblock%}
