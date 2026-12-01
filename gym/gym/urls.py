@@ -21,5 +21,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.index),
     path('faqs',views.faqs),
-    path('upload',views.upload)
+    path('upload',views.upload),
+    path('inference',views.inference),
+    path('infertut',views.infertut)
 ]
