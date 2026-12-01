@@ -1,99 +1,59 @@
-<!DOCTYPE html>
-    <head>
-        <title>Inference tutorial</title>
-        <script>
-            (function () {
-            var theme = null;
-            try {
-                var urlParams = new URLSearchParams(window.location.search);
-                if (urlParams.has('theme')) theme = urlParams.get('theme');
-            } catch (e) { }
-            if (!theme) {
-                try { theme = localStorage.getItem('theme'); } catch (e) { }
-            }
-            if (!theme && window.name) {
-                try {
-                    var data = JSON.parse(window.name);
-                    if (data && data.theme) theme = data.theme;
-                } catch (e) { }
-            }
-            if (theme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-    </head>
-    <body>
-        <nav class="app-bar">
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="faqs.html">FAQs</a>
-                <a href="upload.html">Training</a>
-                <a href="inference.html" class="active">Inference</a>
-            </div>
-        <div class="switch-wrapper">
-            <span id="switch-label">Dark Mode</span>
-            <label class="switch">
-                <input type="checkbox" id="dark-toggle">
-                <span class="slider"></span>
-            </label>
-        </div>
-    </nav>
-    <div class="content">
-        <h2>Step 1: Make a dataset with your inference data</h2>
-        <h3>Make a dataset in .csv format with your inference data. Make it in some software like Excel, LibreOffice Calc etc. Make sure it contains all the columns you chose during training and matches all the data types. If your training data contained categorical data, then make sure your values match those. Otherwise, the code is going to crash.</h3>
-        <h3>Choose a platform to use your inference notebook! There are three ways this can go:</h3>
-        <h2>1. You choose Kaggle</h2>
-        <h3>OK! You chose Kaggle. Follow these steps: </h3>
-        <h2>i. Go to Kaggle</h2>
-        <h3>Go to <a href="https://www.kaggle.com/code">Kaggle code</a> and click "New Notebook"</h3>
-        <img height="500" width="700" src="againcode.png">
-        <h2>ii. Import your files and model</h2>
-        <h3>Click the "File" button on the top.</h3>
-        <img height="500" width="1000" src="fileagainbro.png">
-        <h3>Then, press the "Import Notebook" button here</h3>
-        <img height="500" width="400" src="listofbtns.png">
-        <h3>Click the "Browse Files" button here</h3>
-        <img height="500" width="700" src="browseherelol.png">
-        <h3>Depending on your OS, a popup like this will appear. Select the file that was downloaded.</h3>
-        <img src="filepopaomarchy.png">
-        <h3>Click the "Import" button here.</h3>
-        <img height="700" width="500" src="importbuttonagainbro.png">
-        <h3>Click the "Upload" button here.</h3>
-        <img width="800" src="fullscrkagg.png">
-        <h3>Click the "New Dataset" button here</h3>
-        <img src="dsuploadyobro.png">
-        <h3>You will get a screen just like before.</h3>
-        <img src="ranoutofideaslol.png">
-        <h3>You will get a pop-up like this depending on your OS, click the notebook for inference.</h3>
-        <img src="iranoutofnamesbro.png">
-        <h3>Click the "Upload" button like before.</h3>
-        <img src="ideasplease.png">
-        <h3>Click the "Browse Files" button here</h3>
-        <img src="anotherpnghere.png">
-        <h3>Choose the downloaded model file.</h3>
-        <img src="helpoutofnames.png">
-        <h3>Fill out all of these fields, and then press "Create"</h3>
-        <img src="justsomearrows.png">
-        <h3>Choose the select framework option according to the model options that you choosed.</h3>
-        <h3>If you chose Random Forest, choose "Scikit-Learn"</h3>
-        <h3>If you chose XGBoost/Support Vector Machine, choose "Other"</h3>
-        <h3>If you chose TensorFlow, choose "Tensorflow"</h3>
-        <h3>Now, select the license that you want for your ML model. There are plenty of options for this, and we are not going to discuss them here. Visit <a href="https://termsbox.com/blog/different-types-of-software-licenses">this link</a> to learn about these licenses and select the one that you want.</h3>
-        <h3>Select the visibility of the model.</h3>
-        <h3>Then click "Create" button</h3>
-        <h3>Click the "Run All" button.</h3>
-        <img src="secondtolastss.png">
-        <h3>Scroll down to the bottom and wait until you see this text.</h3>
-        <img src="randombo0x.png">
-        <h3>You will see an overview of the output. If the output is big, you need to download the csv file to see the whole output.</h3>
-        <h3>Check the right side of the screen for this file: </h3>
-        <img src="arrowlol.png">
-        <h3>Download it and open in a software of your choice.</h3>
-        <img src="inprocessor.png" width="500">
-        <h3>Congratulations! You have successfully created your ML model and used it to make a prediction! Hope you enjoyed the ML Gym! Don't forget, you can share your model with others! But please do give credit to the ML Gym! It would really boost our name! But, it's completely up to you. Hope you enjoyed the ML Gym!</h3>
-    </div>
-    </body>
-</html>
+{%extends 'app/layout.html'%}
+{%load static%}
+{%block head%}
+    <title>Inference tutorial</title>
+{%endblock%}
+{%block content%}
+<h2>Step 1: Make a dataset with your inference data</h2>
+    <h3>Make a dataset in .csv format with your inference data. Make it in some software like Excel, LibreOffice Calc etc. Make sure it contains all the columns you chose during training and matches all the data types. If your training data contained categorical data, then make sure your values match those. Otherwise, the code is going to crash.</h3>
+    <h3>Choose a platform to use your inference notebook! There are three ways this can go:</h3>
+    <h2>1. You choose Kaggle</h2>
+    <h3>OK! You chose Kaggle. Follow these steps: </h3>
+    <h2>i. Go to Kaggle</h2>
+    <h3>Go to <a href="https://www.kaggle.com/code">Kaggle code</a> and click "New Notebook"</h3>
+    <img height="500" width="700" src="againcode.png">
+    <h2>ii. Import your files and model</h2>
+    <h3>Click the "File" button on the top.</h3>
+    <img height="500" width="1000" src="fileagainbro.png">
+    <h3>Then, press the "Import Notebook" button here</h3>
+    <img height="500" width="400" src="listofbtns.png">
+    <h3>Click the "Browse Files" button here</h3>
+    <img height="500" width="700" src="browseherelol.png">
+    <h3>Depending on your OS, a popup like this will appear. Select the file that was downloaded.</h3>
+    <img src="filepopaomarchy.png">
+    <h3>Click the "Import" button here.</h3>
+    <img height="700" width="500" src="importbuttonagainbro.png">
+    <h3>Click the "Upload" button here.</h3>
+    <img width="800" src="fullscrkagg.png">
+    <h3>Click the "New Dataset" button here</h3>
+    <img src="dsuploadyobro.png">
+    <h3>You will get a screen just like before.</h3>
+    <img src="ranoutofideaslol.png">
+    <h3>You will get a pop-up like this depending on your OS, click the notebook for inference.</h3>
+    <img src="iranoutofnamesbro.png">
+    <h3>Click the "Upload" button like before.</h3>
+    <img src="ideasplease.png">
+    <h3>Click the "Browse Files" button here</h3>
+    <img src="anotherpnghere.png">
+    <h3>Choose the downloaded model file.</h3>
+    <img src="helpoutofnames.png">
+    <h3>Fill out all of these fields, and then press "Create"</h3>
+    <img src="justsomearrows.png">
+    <h3>Choose the select framework option according to the model options that you choosed.</h3>
+    <h3>If you chose Random Forest, choose "Scikit-Learn"</h3>
+    <h3>If you chose XGBoost/Support Vector Machine, choose "Other"</h3>
+    <h3>If you chose TensorFlow, choose "Tensorflow"</h3>
+    <h3>Now, select the license that you want for your ML model. There are plenty of options for this, and we are not going to discuss them here. Visit <a href="https://termsbox.com/blog/different-types-of-software-licenses">this link</a> to learn about these licenses and select the one that you want.</h3>
+    <h3>Select the visibility of the model.</h3>
+    <h3>Then click "Create" button</h3>
+    <h3>Click the "Run All" button.</h3>
+    <img src="secondtolastss.png">
+    <h3>Scroll down to the bottom and wait until you see this text.</h3>
+    <img src="randombo0x.png">
+    <h3>You will see an overview of the output. If the output is big, you need to download the csv file to see the whole output.</h3>
+    <h3>Check the right side of the screen for this file: </h3>
+    <img src="arrowlol.png">
+    <h3>Download it and open in a software of your choice.</h3>
+    <img src={%static 'inprocessor.png' %} width="500">
+    <h3>Congratulations! You have successfully created your ML model and used it to make a prediction! Hope you enjoyed the ML Gym! Don't forget, you can share your model with others! But please do give credit to the ML Gym! It would really boost our name! But, it's completely up to you. Hope you enjoyed the ML Gym!</h3>
+{%endblock%}
