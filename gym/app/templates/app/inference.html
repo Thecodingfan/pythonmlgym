@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Inference</title>
+        <script>
+            (function () {
+            var theme = null;
+            try {
+                var urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.has('theme')) theme = urlParams.get('theme');
+            } catch (e) { }
+            if (!theme) {
+                try { theme = localStorage.getItem('theme'); } catch (e) { }
+            }
+            if (!theme && window.name) {
+                try {
+                    var data = JSON.parse(window.name);
+                    if (data && data.theme) theme = data.theme;
+                } catch (e) { }
+            }
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    </head>
+    <body>
+        <nav class="app-bar">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="faqs.html">FAQs</a>
+                <a href="upload.html">Training</a>
+                <a href="inference.html" class="active">Inference</a>
+            </div>
+        <div class="switch-wrapper">
+            <span id="switch-label">Dark Mode</span>
+            <label class="switch">
+                <input type="checkbox" id="dark-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </nav>
+    <div class="content">
+        <h1 class="heading">Inference page</h1>
+        <form>
+            <input type="button" id="btn-download-inference" class="button" value="Download Inference Notebook">
+            <input type="button" id="btn-colab-inference" class="button" value="Import to Google Colab">
+            <input type="button" id="btn-kaggle-inference" class="button" value="Import to Kaggle">
+        </form>
+        <h3>Confused? Check out <a href="infertut.html">inference tutorial page</a></h3>
+    </div>
+    </body>
+</html>
