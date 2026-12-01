@@ -7,3 +7,7 @@ def faqs(request):
     return render(request,"app/faqs.html")
 def upload(request):
     return render(request,"app/upload.html")
+def inference(request):
+    return render(request,"app/inference.html")
+def infertut(request):
+    return render(request,"app/infertut.html")
