@@ -23,5 +23,6 @@ urlpatterns = [
     path('faqs',views.faqs),
     path('upload',views.upload),
     path('inference',views.inference),
-    path('infertut',views.infertut)
+    path('infertut',views.infertut),
+    path('save',views.save),
 ]
