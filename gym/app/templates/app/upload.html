@@ -29,11 +29,12 @@
         {% csrf_token %}
         <label for="myfile">Select a file:</label>
         <br>
-        <input type="file" id="myfile" name="myfile">
+        <input type="file" id="myfile" name="myfile" required>
         <div style="display: flex; gap: 10px; margin-top: 10px;">
+        <input type="text" id="password" name="username" placeholder="Password for file">
         <input type="submit" value="Upload CSV">
-        <button type="button" id="load-sample-btn" style="padding: 10px 15px; cursor: pointer; border-radius: 4px; background: #4CAF50; color: white; border: none; font-weight: bold; font-family: inherit;">Load Sample Dataset</button>
         </div>
     </form>
+    <h3>Keep in mind that your file is going to be deleted after training finishes.</h3>
     <h3 id="success-message" style="color:green"></h3>
 {%endblock%}
