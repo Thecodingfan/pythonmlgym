@@ -2,9 +2,31 @@
 {%block head%}
     <title>Upload</title>
 {%endblock%}
+<script>
+    let form=document.getElementById("uploadform")
+    let message=document.getElementById("success-message")
+    form.addEventListener('submit',async (event)=>{
+        event.preventDefault()
+        try{
+            const response=await fetch('/save',{
+                method: 'POST',
+                body:new FormData(form)
+            })
+            if(response.ok){
+                message.style.color='red'
+                message.innerHTML="File uploaded, proceed to <a href='/select'>Column Selection</a>"
+            }
+        }
+        catch (err)
+        {
+            message.textContent="Error, retry the upload"
+        }
+    })
+</script>
 {%block content%}
     <h1 class="heading">Upload your dataset below!</h1>
-    <form id="uploadform">
+    <form id="uploadform" action="/save" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
         <label for="myfile">Select a file:</label>
         <br>
         <input type="file" id="myfile" name="myfile">
