@@ -16,10 +16,12 @@ def save(request):
     uploaded=request.FILES.get('myfile')
     timestamp=time.time()
     timestamp=str(timestamp)
-    timestamp=timestamp+'csv'
+    timestamp=timestamp+'.csv'
     if uploaded is None:
         return JsonResponse({'error': 'No file uploaded'}, status=400)
-    with open(timestamp) as dest:
+    with open(timestamp,"wb") as dest:
         for chunk in uploaded.chunks():
             dest.write(chunk)
-    return HttpResponse("Done!")
+    return JsonResponse({
+        'filename':timestamp
+    })
