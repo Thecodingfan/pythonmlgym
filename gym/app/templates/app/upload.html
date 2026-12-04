@@ -2,6 +2,7 @@
 {%block head%}
     <title>Upload</title>
 {%endblock%}
+{%block script%}
 <script>
     let form=document.getElementById("uploadform")
     let message=document.getElementById("success-message")
@@ -12,10 +13,10 @@
                 method: 'POST',
                 body:new FormData(form)
             })
-            if(response.ok){
-                message.style.color='red'
-                message.innerHTML="File uploaded, proceed to <a href='/select'>Column Selection</a>"
-            }
+            if(!response.ok) throw new Error(response.status)
+            const data=await response.json()
+            message.style.color='red'
+            message.innerHTML=`File uploaded and saved as ${data.filename} proceed to <a href='/select'>Column Selection</a>`
         }
         catch (err)
         {
@@ -23,6 +24,7 @@
         }
     })
 </script>
+{%endblock%}
 {%block content%}
     <h1 class="heading">Upload your dataset below!</h1>
     <form id="uploadform" action="/save" method="POST" enctype="multipart/form-data">
