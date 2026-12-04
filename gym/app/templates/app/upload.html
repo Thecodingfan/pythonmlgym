@@ -15,11 +15,11 @@
             })
             if(!response.ok) throw new Error(response.status)
             const data=await response.json()
-            message.style.color='red'
             message.innerHTML=`File uploaded and saved as ${data.filename} proceed to <a href='/select'>Column Selection</a>`
         }
         catch (err)
         {
+            message.style.color='red'
             message.textContent="Error, retry the upload"
         }
     })
@@ -33,7 +33,7 @@
         <br>
         <input type="file" id="myfile" name="myfile" required>
         <div style="display: flex; gap: 10px; margin-top: 10px;">
-        <input type="password" id="password" name="username" placeholder="Password for file" required>
+        <input type="password" id="password" name="password" placeholder="Password for file" required>
         <input type="submit" value="Upload CSV">
         </div>
     </form>
