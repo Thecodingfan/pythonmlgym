@@ -14,7 +14,6 @@
   --tooltip-text: #ffffff;
   --dropdown-hover: #f0f0f0;
 }
-
 [data-theme="dark"] {
   --bg-color: #121212;
   --text-color: #f0f0f0;
@@ -31,14 +30,12 @@
   --tooltip-text: #ffffff;
   --dropdown-hover: #2d2d2d;
 }
-
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
   font-family: 'Courier New', Courier, monospace;
   transition: background-color 0.3s, color 0.3s;
 }
-
 h1,
 h2,
 h3,
@@ -47,20 +44,16 @@ label {
   color: var(--text-color);
   font-family: 'Courier New', Courier, monospace;
 }
-
 a {
   color: var(--link-color);
   font-family: 'Courier New', Courier, monospace;
 }
-
 a:hover {
   color: var(--hover-color);
 }
-
 .heading {
   text-align: center;
 }
-
 .app-bar {
   position: fixed;
   top: 0;
@@ -76,55 +69,46 @@ a:hover {
   z-index: 1000;
   transition: background-color 0.3s;
 }
-
 .nav-links a {
   color: var(--appbar-text);
   text-decoration: none;
   margin-left: 20px;
   padding: 10px;
 }
-
 .nav-links a:hover {
   background-color: #575757;
   border-radius: 5px;
 }
-
 .nav-links a.active {
   background-color: var(--active-bg);
   color: white;
   border-radius: 5px;
 }
-
 .content {
   padding-top: 80px;
   padding-left: 20px;
   padding-right: 20px;
 }
-
 .switch-wrapper {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
 #switch-label {
   color: var(--appbar-text);
   font-size: 16px;
 }
-
 .switch {
   position: relative;
   display: inline-block;
   width: 26px;
   height: 14px;
 }
-
 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
-
 .slider {
   position: absolute;
   cursor: pointer;
@@ -136,7 +120,6 @@ a:hover {
   transition: 0.4s;
   border-radius: 14px;
 }
-
 .slider:before {
   position: absolute;
   content: "";
@@ -148,19 +131,15 @@ a:hover {
   transition: 0.4s;
   border-radius: 50%;
 }
-
 input:checked+.slider {
   background-color: #2196F3;
 }
-
 input:checked+.slider:before {
   transform: translateX(12px);
 }
-
 .center-sub {
   text-align: center;
 }
-
 form {
   background-color: var(--surface-color);
   padding: 20px;
@@ -172,11 +151,9 @@ form {
   flex-direction: column;
   gap: 15px;
 }
-
 form label {
   font-weight: bold;
 }
-
 input[type="file"] {
   font-family: 'Courier New', Courier, monospace;
   color: var(--text-color);
@@ -186,7 +163,6 @@ input[type="file"] {
   border-radius: 4px;
   cursor: pointer;
 }
-
 input[type="file"]::file-selector-button {
   font-family: 'Courier New', Courier, monospace;
   background-color: var(--button-bg);
@@ -197,11 +173,9 @@ input[type="file"]::file-selector-button {
   cursor: pointer;
   margin-right: 10px;
 }
-
 input[type="file"]::file-selector-button:hover {
   background-color: var(--button-hover);
 }
-
 input[type="submit"] {
   font-family: 'Courier New', Courier, monospace;
   background-color: var(--button-bg);
@@ -214,16 +188,27 @@ input[type="submit"] {
   cursor: pointer;
   align-self: flex-start;
 }
-
 input[type="submit"]:hover {
   background-color: var(--button-hover);
 }
-
+input[type="text"],
+input[type="password"] {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 8px;
+}
+input[type="text"]:hover,
+input[type="password"]:hover {
+  background-color: var(--dropdown-hover);
+  border-color: var(--button-bg);
+}
 .custom-select {
   position: relative;
   width: 100%;
 }
-
 .select-box {
   border: 1px solid var(--border-color);
   background-color: var(--bg-color);
@@ -234,7 +219,6 @@ input[type="submit"]:hover {
   cursor: pointer;
   border-radius: 4px;
 }
-
 .select-dropdown {
   display: none;
   position: absolute;
@@ -246,22 +230,18 @@ input[type="submit"]:hover {
   z-index: 10;
   border-radius: 4px;
 }
-
 .custom-select.open .select-dropdown {
   display: block;
 }
-
 .option {
   position: relative;
   padding: 8px 12px;
   cursor: pointer;
   color: var(--text-color);
 }
-
 .option:hover {
   background-color: var(--dropdown-hover);
 }
-
 .tooltip {
   display: none;
   position: absolute;
@@ -276,18 +256,15 @@ input[type="submit"]:hover {
   border-radius: 4px;
   z-index: 20;
 }
-
 .option:hover .tooltip {
   display: block;
 }
-
 .checkbox-item {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 6px;
 }
-
 .dropdown {
   background-color: var(--surface-color);
   color: var(--text-color);
@@ -296,16 +273,14 @@ input[type="submit"]:hover {
   border: 2px solid var(--border-color);
   border-radius: 5px;
 }
-
 .dropdown option {
   background-color: var(--surface-color);
   color: var(--text-color);
 }
-
 .button {
   font-family: 'Courier New', Courier, monospace;
   background-color: var(--button-bg);
-  color: #ffffff;
+  color: var(--bg-color);
   border: none;
   padding: 10px 15px;
   font-size: 14px;
