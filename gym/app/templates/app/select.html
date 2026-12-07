@@ -1,0 +1,41 @@
+{%extends 'app/layout.html'%}
+{%block head%}
+    <title>Choosing Column</title>
+{%endblock%}
+{%block script%}
+    <script>
+        let form=document.getElementById("fileaccess")
+        let message=document.getElementById("success-message")
+        form.addEventListener("submit",async(event)=>{
+            event.preventDefault()
+            let formdata=new FormData(form)
+            let username=formdata.get("username")
+            let password=formdata.get("password")
+            try{
+                const response=await fetch(`/selection/${username}/${password}`)
+            }
+            catch(err){
+                message.style.color='red'
+                message.textContent="Error, retry"
+            }
+        })
+    </script>
+{%endblock%}    
+{%block content%}
+    <h1 class="heading">Choosing Column</h1>
+    <h2 class="center-sub">
+        Choose what columns you want to be targets (the value you want to predict) and features (the value you want
+        to use for prediction).
+    </h2>
+    <div id="form">
+        <form id="fileaccess" method="post"  action="/save" enctype="multipart/form-data">
+             {% csrf_token %}
+            <label for="filename">Filename:</label>
+            <input type="text" id="filename" name="username" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+    <p id="success-message"></p>
+{%endblock%}
