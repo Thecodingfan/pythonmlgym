@@ -6,13 +6,37 @@
     <script>
         let form=document.getElementById("fileaccess")
         let message=document.getElementById("success-message")
+        let target=document.getElementById("target-select")
+        let features=document.getElementById("features-container")
         form.addEventListener("submit",async(event)=>{
             event.preventDefault()
             let formdata=new FormData(form)
-            let username=formdata.get("username")
-            let password=formdata.get("password")
             try{
-                const response=await fetch(`/selection/${username}/${password}`)
+                const response=await fetch("/selection",{method:"POST",body:formdata})
+                const data=await response.json()
+                if(!response.ok){
+                    message.style.color='red'
+                    message.textContent=data.error
+                    return
+                }
+                target.innerHTML='<option value="">Select Target</option>'
+                features.innerHTML=''
+                for(let name of data.columns){
+                    let option=document.createElement("option")
+                    option.value=name
+                    option.textContent=name
+                    target.appendChild(option)
+                    let label=document.createElement("label")
+                    let box=document.createElement("input")
+                    box.type="checkbox"
+                    box.name="features"
+                    box.value=name
+                    label.appendChild(box)
+                    label.append(" "+name)
+                    features.appendChild(label)
+                    features.appendChild(document.createElement("br"))
+                }
+                message.textContent=""
             }
             catch(err){
                 message.style.color='red'
@@ -31,11 +55,23 @@
         <form id="fileaccess" method="post"  action="/save" enctype="multipart/form-data">
              {% csrf_token %}
             <label for="filename">Filename:</label>
-            <input type="text" id="filename" name="username" required>
+            <input type="text" id="filename" name="filename" required>
             <label for="password">Password:</label>
             <input type="password" id="password" name="password">
             <button type="submit">Send</button>
         </form>
     </div>
     <p id="success-message"></p>
+    <div id="columns">
+        <div class="form-group">
+            <label for="target-select">Select the Target Column:</label>
+            <select id="target-select" class="dropdown">
+                <option value="">Select Target</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Choose the Features:</label>
+            <div id="features-container"></div>
+        </div>
+    </div>
 {%endblock%}
