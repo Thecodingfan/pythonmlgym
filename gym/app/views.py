@@ -44,7 +44,7 @@ def selection(request):
         return JsonResponse({"error": "Invalid file or password"}, status=400)
     try:
         with open(row.filename, newline="", encoding="utf-8-sig") as f:
-            columns = next(csv.reader(f), None)  # reads only the header
+            columns = next(csv.reader(f), None)
     except (OSError, UnicodeDecodeError, csv.Error):
         return JsonResponse({"error": "Could not read file"}, status=400)
     if not columns:
