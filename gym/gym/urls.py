@@ -26,5 +26,5 @@ urlpatterns = [
     path('infertut',views.infertut),
     path('save',views.save),
     path('select',views.select),
-    path('selection/<str:filename>/<str:password>',views.selection)
+    path('selection',views.selection)
 ]
