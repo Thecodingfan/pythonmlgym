@@ -93,4 +93,7 @@ def modpar(request):
     task=request.POST.get("task")
     request.session["modeltype"]=modeltype
     request.session["task"]=task
-    return 0
+    return redirect("wait")
+@require_GET
+def wait(request):
+    return render(request,'app/waiting.html')
