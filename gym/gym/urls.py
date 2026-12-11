@@ -28,5 +28,6 @@ urlpatterns = [
     path('select',views.select),
     path('selection',views.selection),
     path('features',views.features),
-    path('params',views.params)
+    path('params',views.params),
+    path('wait',views.wait)
 ]
