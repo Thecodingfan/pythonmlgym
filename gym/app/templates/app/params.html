@@ -1,0 +1,39 @@
+{%extends 'app/layout.html'%}
+{%block head%}
+    <title>Model Parameters</title>
+{%endblock%}
+{%block script%}
+    <script>
+        let dynamic=document.getElementById("dynamic")
+        let modtype=document.getElementById("modtype")
+        let model=document.getElementById("models")
+        let modelvalue=document.getElementById("model-value")
+        modelvalue.value=model.value
+        model.addEventListener("change",()=>{
+            modelvalue.value=model.value
+        })
+        modtype.addEventListener("submit",async(event)=>{
+            event.preventDefault()
+            modelvalue.value=model.value
+            let tobe=document.getElementById("tobe")
+            tobe.innerHTML='<option value="regression">Regression</option><option value="classification">Classification</option>'
+        })
+    </script>
+{%endblock%}
+{%block body%}
+    <form id ="modtype">
+        <label for="cars">Choose a model type: </label>
+        <select id="models">
+            <option value="random forest">Random Forest</option>
+            <option value="decision tree">Decision Tree</option>
+            <option value="xgboost">XGBoost</option>
+            <option value="svm">Support Vector Machine</option>
+        </select>
+        <input type="submit" value="Submit">
+    </form>
+    <form id="dynamic" method="post" action="/modpar">
+        <input type="hidden" id="model-value" name="model">
+        <select id="tobe" name="task">
+        </select>
+    </form>
+{%endblock%}
