@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 import csv
 from django.contrib.auth.hashers import check_password, make_password
 from django.http import JsonResponse,HttpResponse
@@ -83,4 +83,4 @@ def features(request):
         return JsonResponse({"error": "Target cannot also be a feature"}, status=400)
     request.session["selected_target"] = target
     request.session["selected_features"] = features
-    return JsonResponse({"target": target, "features": features})
+    return redirect("params")
