@@ -84,3 +84,6 @@ def features(request):
     request.session["selected_target"] = target
     request.session["selected_features"] = features
     return redirect("params")
+@require_GET
+def params(request):
+    return render(request,'app/params.html')
