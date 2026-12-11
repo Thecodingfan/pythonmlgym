@@ -2,18 +2,25 @@ from django.shortcuts import render
 import csv
 from django.contrib.auth.hashers import check_password, make_password
 from django.http import JsonResponse,HttpResponse
+from django.views.decorators.http import require_GET, require_POST
 from .models import file
 import time
+@require_GET
 def index(request):
     return render(request,"app/index.html")
+@require_GET
 def faqs(request):
     return render(request,"app/faqs.html")
+@require_GET
 def upload(request):
     return render(request,"app/upload.html")
+@require_GET
 def inference(request):
     return render(request,"app/inference.html")
+@require_GET
 def infertut(request):
     return render(request,"app/infertut.html")
+@require_POST
 def save(request):
     uploaded=request.FILES.get('myfile')
     password=request.POST.get('password')
@@ -34,8 +41,10 @@ def save(request):
     return JsonResponse({
         'filename':timestamp
     })
+@require_GET
 def select(request):
     return render(request,"app/select.html")
+@require_POST
 def selection(request):
     filename = request.POST.get("filename")
     password = request.POST.get("password", "")
@@ -49,4 +58,29 @@ def selection(request):
         return JsonResponse({"error": "Could not read file"}, status=400)
     if not columns:
         return JsonResponse({"error": "File is empty"}, status=400)
+    request.session["selection_file_id"] = row.pk
     return JsonResponse({"columns": columns})
+
+@require_POST
+def features(request):
+    row = file.objects.filter(pk=request.session.get("selection_file_id")).first()
+    if row is None:
+        return JsonResponse({"error": "Select a file before choosing columns"}, status=400)
+    try:
+        with open(row.filename, newline="", encoding="utf-8-sig") as f:
+            columns = next(csv.reader(f), None)
+    except (OSError, UnicodeDecodeError, csv.Error):
+        return JsonResponse({"error": "Could not read file"}, status=400)
+    if not columns:
+        return JsonResponse({"error": "File is empty"}, status=400)
+    target = request.POST.get("target")
+    features = request.POST.getlist("features")
+    if target not in columns:
+        return JsonResponse({"error": "Select a valid target column"}, status=400)
+    if not features or any(feature not in columns for feature in features):
+        return JsonResponse({"error": "Select valid feature columns"}, status=400)
+    if target in features:
+        return JsonResponse({"error": "Target cannot also be a feature"}, status=400)
+    request.session["selected_target"] = target
+    request.session["selected_features"] = features
+    return JsonResponse({"target": target, "features": features})
