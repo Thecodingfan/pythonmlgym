@@ -8,7 +8,6 @@
         let message=document.getElementById("success-message")
         let target=document.getElementById("target-select")
         let features=document.getElementById("features-container")
-        let selectionform=document.getElementById("featuresel")
         form.addEventListener("submit",async(event)=>{
             event.preventDefault()
             let formdata=new FormData(form)
@@ -22,8 +21,6 @@
                 }
                 target.innerHTML='<option value="">Select Target</option>'
                 features.innerHTML=''
-                selectionform.elements.filename.value=formdata.get("filename")
-                selectionform.elements.password.value=formdata.get("password")
                 for(let name of data.columns){
                     let option=document.createElement("option")
                     option.value=name
@@ -70,8 +67,6 @@
             <label for="target-select">Select the Target Column:</label>
             <form id="featuresel" method="post" action="/features">
                 {% csrf_token %}
-                <input type="hidden" name="filename">
-                <input type="hidden" name="password">
                 <select id="target-select" name="target" class="dropdown">
                     <option value="">Select Target</option>
                 </select>
