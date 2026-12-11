@@ -26,5 +26,6 @@ urlpatterns = [
     path('infertut',views.infertut),
     path('save',views.save),
     path('select',views.select),
-    path('selection',views.selection)
+    path('selection',views.selection),
+    path('features',views.features)
 ]
