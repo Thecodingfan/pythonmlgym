@@ -89,4 +89,8 @@ def params(request):
     return render(request,'app/params.html')
 @require_POST
 def modpar(request):
-    return 0 #TODO
+    modeltype=request.POST.get("model")
+    task=request.POST.get("task")
+    request.session["modeltype"]=modeltype
+    request.session["task"]=task
+    return 0
