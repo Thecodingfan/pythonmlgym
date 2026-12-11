@@ -87,3 +87,6 @@ def features(request):
 @require_GET
 def params(request):
     return render(request,'app/params.html')
+@require_POST
+def modpar(request):
+    return 0 #TODO
