@@ -1,5 +1,7 @@
 from django.shortcuts import render,redirect
 import csv
+from pathlib import Path
+from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
 from django.http import JsonResponse,HttpResponse
 from django.views.decorators.http import require_GET, require_POST
@@ -24,23 +26,21 @@ def infertut(request):
 def save(request):
     uploaded=request.FILES.get('myfile')
     password=request.POST.get('password')
-    request.session["filename"]=uploaded.name
-    timestamp=time.time()
-    timestamp=str(timestamp)
-    timestamp=timestamp+'.csv'
     if uploaded is None:
         return JsonResponse({'error': 'No file uploaded'}, status=400)
     if not password:
         return JsonResponse({'error': 'No password provided'}, status=400)
-    with open(timestamp,"wb") as dest:
+    filename=f"{time.time()}.csv"
+    request.session["filename"]=filename
+    with open(Path(settings.BASE_DIR)/filename,"wb") as dest:
         for chunk in uploaded.chunks():
             dest.write(chunk)
     row = file.objects.create(
-        filename=timestamp,
+        filename=filename,
         password=make_password(password),
     )
     return JsonResponse({
-        'filename':timestamp
+        'filename':filename
     })
 @require_GET
 def select(request):
@@ -53,7 +53,7 @@ def selection(request):
     if row is None or not check_password(password, row.password):
         return JsonResponse({"error": "Invalid file or password"}, status=400)
     try:
-        with open(row.filename, newline="", encoding="utf-8-sig") as f:
+        with open(Path(settings.BASE_DIR)/row.filename, newline="", encoding="utf-8-sig") as f:
             columns = next(csv.reader(f), None)
     except (OSError, UnicodeDecodeError, csv.Error):
         return JsonResponse({"error": "Could not read file"}, status=400)
@@ -68,7 +68,7 @@ def features(request):
     if row is None:
         return JsonResponse({"error": "Select a file before choosing columns"}, status=400)
     try:
-        with open(row.filename, newline="", encoding="utf-8-sig") as f:
+        with open(Path(settings.BASE_DIR)/row.filename, newline="", encoding="utf-8-sig") as f:
             columns = next(csv.reader(f), None)
     except (OSError, UnicodeDecodeError, csv.Error):
         return JsonResponse({"error": "Could not read file"}, status=400)
@@ -101,10 +101,24 @@ def modpar(request):
         },
         target=request.session["selected_target"],
         modeltype=modeltype,
-        tasktype=task,
+        taskype=task,
         status="OPEN"
     )
+    request.session["work_id"]=row.pk
     return redirect("wait")
 @require_GET
 def wait(request):
-    return render(request,'app/waiting.html')
+    job_id=request.session.get("work_id")
+    if job_id is None:
+        return redirect("params")
+    return render(request,'app/waiting.html',{"job_id":job_id})
+
+@require_GET
+def work_status(request, job_id):
+    session_job_id=request.session.get("work_id")
+    if session_job_id != job_id:
+        return JsonResponse({"error":"Training job not found"},status=404)
+    job=works.objects.filter(pk=job_id).first()
+    if job is None:
+        return JsonResponse({"error":"Training job not found"},status=404)
+    return JsonResponse({"status":job.status})
