@@ -20,7 +20,7 @@
         })
     </script>
 {%endblock%}
-{%block body%}
+{%block content%}
     <form id ="modtype">
         <label for="cars">Choose a model type: </label>
         <select id="models">
@@ -31,9 +31,11 @@
         </select>
         <input type="submit" value="Submit">
     </form>
-    <form id="dynamic" method="post" action="/modpar">
+    <form id="dynamic" method="post" action="{% url 'modpar' %}">
+        {% csrf_token %}
         <input type="hidden" id="model-value" name="model">
         <select id="tobe" name="task">
         </select>
+        <button type="submit">Start training</button>
     </form>
 {%endblock%}
