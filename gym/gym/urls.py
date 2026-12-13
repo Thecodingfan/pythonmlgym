@@ -28,6 +28,8 @@ urlpatterns = [
     path('select',views.select),
     path('selection',views.selection),
     path('features',views.features),
-    path('params',views.params),
-    path('wait',views.wait)
+    path('params',views.params,name='params'),
+    path('modpar',views.modpar,name='modpar'),
+    path('wait',views.wait,name='wait'),
+    path('work-status/<int:job_id>',views.work_status,name='work_status')
 ]
