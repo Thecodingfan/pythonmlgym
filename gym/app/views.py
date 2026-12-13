@@ -3,7 +3,7 @@ import csv
 from django.contrib.auth.hashers import check_password, make_password
 from django.http import JsonResponse,HttpResponse
 from django.views.decorators.http import require_GET, require_POST
-from .models import file
+from .models import file, works
 import time
 @require_GET
 def index(request):
@@ -24,6 +24,7 @@ def infertut(request):
 def save(request):
     uploaded=request.FILES.get('myfile')
     password=request.POST.get('password')
+    request.session["filename"]=uploaded.name
     timestamp=time.time()
     timestamp=str(timestamp)
     timestamp=timestamp+'.csv'
@@ -93,6 +94,16 @@ def modpar(request):
     task=request.POST.get("task")
     request.session["modeltype"]=modeltype
     request.session["task"]=task
+    row=works.objects.create(
+        filename=request.session["filename"],
+        features={
+            "features":request.session["selected_features"]
+        },
+        target=request.session["selected_target"],
+        modeltype=modeltype,
+        tasktype=task,
+        status="OPEN"
+    )
     return redirect("wait")
 @require_GET
 def wait(request):
