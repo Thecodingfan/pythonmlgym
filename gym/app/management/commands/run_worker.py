@@ -18,8 +18,11 @@ class Command(BaseCommand):
                 time.sleep(2)
                 continue
             try:
-                self.train(job)
-                works.objects.filter(pk=job.pk).update(status="COMPLETED")
+                storedname = self.train(job)
+                works.objects.filter(pk=job.pk).update(
+                    status="COMPLETED",
+                    storedname=storedname,
+                )
                 self.stdout.write(self.style.SUCCESS(f"Training job {job.pk} completed"))
             except Exception as error:
                 works.objects.filter(pk=job.pk).update(status="FAILED")
@@ -85,4 +88,6 @@ class Command(BaseCommand):
         model_directory.mkdir(exist_ok=True)
         from joblib import dump
 
-        dump(pipeline, model_directory / f"model_{job.pk}.joblib")
+        model_path = model_directory / f"model_{job.pk}.joblib"
+        dump(pipeline, model_path)
+        return str(model_path.relative_to(settings.BASE_DIR))
