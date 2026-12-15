@@ -73,7 +73,6 @@ class Command(BaseCommand):
             model = SVC() if task == "classification" else SVR()
         elif model_name == "xgboost":
             from xgboost import XGBClassifier, XGBRegressor
-
             model = XGBClassifier(n_estimators=100, max_depth=6, random_state=42) if task == "classification" else XGBRegressor(n_estimators=100, max_depth=6, random_state=42)
         else:
             raise ValueError(f"Unknown model type: {job.modeltype}")
@@ -83,11 +82,9 @@ class Command(BaseCommand):
             ("model", model),
         ])
         pipeline.fit(x, y)
-
         model_directory = Path(settings.BASE_DIR) / "trained_models"
         model_directory.mkdir(exist_ok=True)
         from joblib import dump
-
         model_path = model_directory / f"model_{job.pk}.joblib"
         dump(pipeline, model_path)
         return str(model_path.relative_to(settings.BASE_DIR))
