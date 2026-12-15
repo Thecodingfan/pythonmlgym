@@ -9,3 +9,4 @@ class works(models.Model):
     modeltype=models.CharField()
     taskype=models.CharField()
     status=models.CharField()
+    storedname=models.CharField()
