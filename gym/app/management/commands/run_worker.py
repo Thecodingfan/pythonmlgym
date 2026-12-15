@@ -85,6 +85,7 @@ class Command(BaseCommand):
         model_directory = Path(settings.BASE_DIR) / "trained_models"
         model_directory.mkdir(exist_ok=True)
         from joblib import dump
+
         model_path = model_directory / f"model_{job.pk}.joblib"
         dump(pipeline, model_path)
-        return str(model_path.relative_to(settings.BASE_DIR))
+        return f"trained_models/model_{job.pk}.joblib"
