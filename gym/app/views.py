@@ -3,7 +3,8 @@ import csv
 from pathlib import Path
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
-from django.http import JsonResponse,HttpResponse
+from django.http import FileResponse, Http404, JsonResponse, HttpResponse
+from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 from .models import file, works
 import time
@@ -122,3 +123,19 @@ def work_status(request, job_id):
     if job is None:
         return JsonResponse({"error":"Training job not found"},status=404)
     return JsonResponse({"status":job.status})
+@require_GET
+def download(request):
+    job=works.objects.filter(pk=request.session.get("work_id")).first()
+    if job is None or job.status!="COMPLETED" or not job.storedname:
+        raise Http404
+    return render(request,'app/download.html')
+@require_GET
+def download_file(request):
+    job=works.objects.filter(pk=request.session.get("work_id")).first()
+    if job is None or job.status!="COMPLETED" or not job.storedname:
+        raise Http404
+    model_directory=(Path(settings.BASE_DIR)/"trained_models").resolve()
+    model_path=(Path(settings.BASE_DIR)/job.storedname).resolve()
+    if not model_path.is_relative_to(model_directory) or not model_path.is_file():
+        raise Http404
+    return FileResponse(model_path.open("rb"),as_attachment=True,filename=model_path.name)
