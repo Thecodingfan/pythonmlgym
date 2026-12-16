@@ -31,5 +31,7 @@ urlpatterns = [
     path('params',views.params,name='params'),
     path('modpar',views.modpar,name='modpar'),
     path('wait',views.wait,name='wait'),
-    path('work-status/<int:job_id>',views.work_status,name='work_status')
+    path('work-status/<int:job_id>',views.work_status,name='work_status'),
+    path('download',views.download,name='download'),
+    path('download/file',views.download_file,name='download_file')
 ]
