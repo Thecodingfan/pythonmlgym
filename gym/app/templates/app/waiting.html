@@ -40,6 +40,7 @@
                     statusMessage.textContent=`Training status: ${data.status}`
                     if(data.status==="COMPLETED"||data.status==="FAILED"){
                         document.querySelector(".spinner").hidden=true
+                        statusMessage.innerHTML="Training completed, navigate to <a href='/download'>model download</a>"
                         return
                     }
                     setTimeout(checkStatus,2000)
