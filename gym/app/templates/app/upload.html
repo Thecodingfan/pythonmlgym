@@ -5,7 +5,22 @@
 {%block script%}
 <script>
     let form=document.getElementById("uploadform")
+    let file=document.getElementById("myfile")
     let message=document.getElementById("success-message")
+    file.addEventListener('change',()=>{
+        if(file.files.length>0){
+            selected=file.files[0]
+            let size=selected.size
+            let mb=size/(1024*1024)
+            if(mb>10){
+                file.setCustomValidity("File size exceeds 10MB")
+            } else {
+                file.setCustomValidity("")
+                message.style.color='green'
+                message.textContent="File fits the limit, proceed."
+            }
+        }
+    })
     form.addEventListener('submit',async (event)=>{
         event.preventDefault()
         try{
