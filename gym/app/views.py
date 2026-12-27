@@ -3,11 +3,13 @@ import csv
 from pathlib import Path
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
-from django.http import FileResponse, Http404, JsonResponse, HttpResponse
-from django.urls import reverse
+from django.http import FileResponse, Http404, JsonResponse
 from django.views.decorators.http import require_GET, require_POST
 from .models import file, works
 import time
+
+MAX_UPLOAD_SIZE = 10 * 1024 * 1024
+
 @require_GET
 def index(request):
     return render(request,"app/index.html")
@@ -17,12 +19,6 @@ def faqs(request):
 @require_GET
 def upload(request):
     return render(request,"app/upload.html")
-@require_GET
-def inference(request):
-    return render(request,"app/inference.html")
-@require_GET
-def infertut(request):
-    return render(request,"app/infertut.html")
 @require_POST
 def save(request):
     uploaded=request.FILES.get('myfile')
@@ -31,15 +27,27 @@ def save(request):
         return JsonResponse({'error': 'No file uploaded'}, status=400)
     if not password:
         return JsonResponse({'error': 'No password provided'}, status=400)
+    if uploaded.size > MAX_UPLOAD_SIZE:
+        return JsonResponse({'error': 'File size exceeds 10MB'}, status=413)
     filename=f"{time.time()}.csv"
-    request.session["filename"]=filename
-    with open(Path(settings.BASE_DIR)/filename,"wb") as dest:
+    destination=Path(settings.BASE_DIR)/filename
+    uploaded_size=0
+    too_large=False
+    with open(destination,"wb") as dest:
         for chunk in uploaded.chunks():
+            uploaded_size += len(chunk)
+            if uploaded_size > MAX_UPLOAD_SIZE:
+                too_large=True
+                break
             dest.write(chunk)
+    if too_large:
+        destination.unlink(missing_ok=True)
+        return JsonResponse({'error': 'File size exceeds 10MB'}, status=413)
     row = file.objects.create(
         filename=filename,
         password=make_password(password),
     )
+    request.session["filename"]=filename
     return JsonResponse({
         'filename':filename
     })
@@ -122,7 +130,7 @@ def work_status(request, job_id):
     job=works.objects.filter(pk=job_id).first()
     if job is None:
         return JsonResponse({"error":"Training job not found"},status=404)
-    return JsonResponse({"status":job.status})
+    return JsonResponse({"status":job.status,"error":job.error})
 @require_GET
 def download(request):
     job=works.objects.filter(pk=request.session.get("work_id")).first()

@@ -20,10 +20,8 @@ from app import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.index),
-    path('faqs',views.faqs),
+    path('faqs',views.faqs,name='faqs'),
     path('upload',views.upload),
-    path('inference',views.inference),
-    path('infertut',views.infertut),
     path('save',views.save),
     path('select',views.select),
     path('selection',views.selection),

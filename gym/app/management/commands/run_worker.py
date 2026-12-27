@@ -3,7 +3,7 @@ from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from app.models import works
+from app.models import file as UploadedFile, works
 class Command(BaseCommand):
     help = "Train queued ML models"
     def handle(self, *args, **options):
@@ -25,8 +25,30 @@ class Command(BaseCommand):
                 )
                 self.stdout.write(self.style.SUCCESS(f"Training job {job.pk} completed"))
             except Exception as error:
-                works.objects.filter(pk=job.pk).update(status="FAILED")
+                works.objects.filter(pk=job.pk).update(status="FAILED", error=str(error))
                 self.stderr.write(self.style.ERROR(f"Training job {job.pk} failed: {error}"))
+            finally:
+                self.cleanup_upload(job.filename)
+
+    def cleanup_upload(self, filename):
+        if works.objects.filter(
+            filename=filename,
+            status__in=("OPEN", "RUNNING"),
+        ).exists():
+            return
+
+        base_directory = Path(settings.BASE_DIR).resolve()
+        upload_path = (base_directory / filename).resolve()
+        if upload_path.parent != base_directory or upload_path.suffix != ".csv":
+            self.stderr.write(self.style.ERROR(f"Refusing to remove unexpected upload path: {filename}"))
+            return
+        try:
+            upload_path.unlink(missing_ok=True)
+        except OSError as error:
+            self.stderr.write(self.style.ERROR(f"Could not remove uploaded file {filename}: {error}"))
+            return
+        UploadedFile.objects.filter(filename=filename).delete()
+
     def train(self, job):
         import pandas as pd
         from sklearn.compose import ColumnTransformer

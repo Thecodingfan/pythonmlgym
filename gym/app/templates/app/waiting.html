@@ -38,9 +38,18 @@
                     let data=await response.json()
                     if(!response.ok) throw new Error(data.error)
                     statusMessage.textContent=`Training status: ${data.status}`
-                    if(data.status==="COMPLETED"||data.status==="FAILED"){
+                    if(data.status==="COMPLETED"){
                         document.querySelector(".spinner").hidden=true
-                        statusMessage.innerHTML="Training completed, navigate to <a href='/download'>model download</a>"
+                        statusMessage.textContent="Training completed. "
+                        let link=document.createElement("a")
+                        link.href="/download"
+                        link.textContent="Download your model"
+                        statusMessage.appendChild(link)
+                        return
+                    }
+                    if(data.status==="FAILED"){
+                        document.querySelector(".spinner").hidden=true
+                        statusMessage.textContent=`Training failed: ${data.error||"No error details available."}`
                         return
                     }
                     setTimeout(checkStatus,2000)

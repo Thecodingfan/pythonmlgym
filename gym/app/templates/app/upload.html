@@ -28,14 +28,14 @@
                 method: 'POST',
                 body:new FormData(form)
             })
-            if(!response.ok) throw new Error(response.status)
             const data=await response.json()
+            if(!response.ok) throw new Error(data.error||`Upload failed (${response.status})`)
             message.innerHTML=`File uploaded and saved as ${data.filename} proceed to <a href='/select'>Column Selection</a>`
         }
         catch (err)
         {
             message.style.color='red'
-            message.textContent="Error, retry the upload"
+            message.textContent=err.message||"Error, retry the upload"
         }
     })
 </script>
